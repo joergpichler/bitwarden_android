@@ -129,6 +129,9 @@ configure<ApplicationExtension> {
             buildConfigField(type = "boolean", name = "HAS_LOGS_ENABLED", value = "false")
         }
         release {
+            // Self-signed build: a separate app ID keeps Google Play from offering updates for it.
+            // Keep in sync with src/release/res/xml/shortcuts.xml.
+            applicationIdSuffix = ".lan"
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
